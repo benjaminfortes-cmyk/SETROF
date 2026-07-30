@@ -921,21 +921,68 @@
   .trust .head { margin: 0 auto 42px; }
   .trust .head h1 { font-size: clamp(1.7rem, 3.4vw, 2.3rem); }
   .trust__grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     gap: 20px; align-items: stretch;
   }
   /* logos limpios, sin cajas, a todo color */
   .tcard {
-    display: flex; flex-direction: column; align-items: center; gap: 12px;
-    padding: 14px 16px;
+    display: flex; flex-direction: column; align-items: center;
+    justify-content: flex-start; gap: 12px;
+    padding: 14px 10px; min-width: 0;
   }
-  .tcard__logo { flex: 1; width: 100%; min-height: 92px; display: grid; place-items: center; }
+  .tcard__logo { flex: 0 0 auto; width: 100%; min-height: 92px; display: grid; place-items: center; }
   .tcard__logo img {
     max-height: 74px; max-width: 82%; width: auto; object-fit: contain;
     transition: transform .22s ease;
   }
   .tcard:hover .tcard__logo img { transform: scale(1.06); }
   .tcard__name { font-size: 0.8rem; font-weight: 700; color: var(--navy); text-align: center; line-height: 1.35; }
+  .tcard--star {
+    gap: 10px; padding: 18px 16px 20px; border-radius: 18px;
+    background: linear-gradient(180deg, rgba(14, 165, 233, 0.07), rgba(14, 165, 233, 0));
+    border: 1px solid rgba(14, 165, 233, 0.2);
+    box-shadow: 0 16px 34px -26px rgba(10, 34, 66, 0.6);
+  }
+  .tcard__flag {
+    display: inline-flex; align-items: center; gap: 6px;
+    color: rgba(10, 34, 66, 0.6); font-size: 0.58rem; font-weight: 700;
+    letter-spacing: 0.16em; text-transform: uppercase; line-height: 1;
+  }
+  .tcard__flag svg {
+    width: 12px; height: 12px; flex-shrink: 0;
+    fill: none; stroke: var(--brand); stroke-width: 1.6;
+    stroke-linejoin: round; stroke-linecap: round;
+  }
+  .tcard__desc {
+    margin: 0; max-width: 215px; text-align: center;
+    font-size: 0.72rem; line-height: 1.5; color: var(--muted);
+  }
+  .tcard__desc b { color: var(--navy); font-weight: 700; }
+  /* dominio propio de cada proyecto, bajo el logo */
+  .tcard__btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    max-width: 100%; min-width: 0; margin-top: 2px; padding: 5px 8px; border-radius: 8px;
+    border: 1px solid rgba(14, 165, 233, 0.2); background: rgba(14, 165, 233, 0.06);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.62rem; font-weight: 500; letter-spacing: -0.02em; line-height: 1.3;
+    color: var(--brand); text-decoration: none;
+    transition: background .2s ease, border-color .2s ease, color .2s ease, transform .2s ease;
+  }
+  /* el dominio nunca se sale de la caja: si no cabe, corta en el <wbr> */
+  .tcard__dom {
+    min-width: 0; text-align: center;
+    white-space: normal; overflow-wrap: normal; hyphens: none;
+  }
+  .tcard__btn svg { width: 10px; height: 10px; flex-shrink: 0; opacity: .85; }
+  a.tcard__btn:hover {
+    background: var(--brand); border-color: var(--brand); color: #fff;
+    transform: translateY(-1px);
+  }
+  a.tcard__btn:hover svg { opacity: 1; }
+  .tcard__btn--here {
+    background: transparent; border-color: rgba(10, 34, 66, 0.14);
+    border-style: dashed; color: var(--muted); cursor: default;
+  }
   .trust__note {
     margin: 30px auto 0; text-align: center; max-width: 560px;
     font-size: 0.82rem; color: var(--muted);
@@ -945,6 +992,11 @@
     .trust__grid { grid-template-columns: 1fr 1fr; gap: 10px; }
     .tcard { padding: 10px 8px; }
     .tcard__logo { min-height: 78px; }
+    .tcard__btn { padding: 5px 7px; font-size: 0.58rem; gap: 3px; }
+    .tcard__dom { overflow-wrap: anywhere; }
+    .tcard__btn svg { width: 9px; height: 9px; }
+    .tcard--star { gap: 8px; padding: 14px 12px 16px; }
+    .tcard__desc { font-size: 0.68rem; line-height: 1.45; }
   }
 
   /* ============ Cómo funciona: tu web en 3 simples pasos ============ */
@@ -1252,7 +1304,7 @@
       <nav class="topnav" id="topnavMenu" aria-label="Secciones">
         <a href="#planes">Planes</a>
         <a href="#escala">Escalabilidad</a>
-        <a href="#clientes">Clientes</a>
+        <a href="#proyectos">Proyectos</a>
         <a href="#ahorro">Ahorro</a>
         <a href="#renovacion">Plan Tranquilidad</a>
         <a href="#faq">Preguntas</a>
@@ -1335,31 +1387,58 @@
       </div>
     </section>
 
-    <section class="trust band band--white" id="clientes" aria-label="Clientes que confiaron en nosotros">
+    <section class="trust band band--white" id="proyectos" aria-label="Proyectos más destacados">
       <div class="head">
-        <h1>Confiaron en <em>nosotros</em></h1>
+        <h1>Proyectos más <em>destacados</em></h1>
         <p>Negocios y equipos reales que ya diseñamos, publicamos y dejamos funcionando en línea. Tú puedes ser el próximo.</p>
       </div>
       <div class="trust__grid">
 
+        <article class="tcard tcard--star">
+          <div class="tcard__logo"><img src="assets/img/buscahuellitas.svg" alt="BuscaHuellitas" loading="lazy" /></div>
+          <span class="tcard__flag">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            Destacado
+          </span>
+          <span class="tcard__name">BuscaHuellitas</span>
+          <p class="tcard__desc">Aplicación web <b>gratuita</b> para encontrar mascotas perdidas, usada hoy por la comunidad de la <b>Región de Coquimbo</b>.</p>
+          <a class="tcard__btn" href="https://buscahuellitas.cl" target="_blank" rel="noopener" aria-label="Visitar buscahuellitas.cl">
+            <span class="tcard__dom">buscahuellitas.cl</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
+          </a>
+        </article>
+
         <article class="tcard">
           <div class="tcard__logo"><img src="assets/img/colaboraciones.png" alt="Universidad de La Serena" loading="lazy" /></div>
           <span class="tcard__name">Universidad de La Serena</span>
+          <a class="tcard__btn" href="https://serenamulticulturalconecta.cl" target="_blank" rel="noopener" aria-label="Visitar serenamulticulturalconecta.cl">
+            <span class="tcard__dom">serenamulticultural<wbr>conecta.cl</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
+          </a>
         </article>
 
         <article class="tcard">
           <div class="tcard__logo"><img src="assets/img/colaboracion%202.png" alt="Ingeniería Civil Industrial, Universidad de La Serena" loading="lazy" /></div>
           <span class="tcard__name">Ing. Civil Industrial · ULS</span>
+          <a class="tcard__btn" href="https://serenamulticulturalconecta.cl" target="_blank" rel="noopener" aria-label="Visitar serenamulticulturalconecta.cl">
+            <span class="tcard__dom">serenamulticultural<wbr>conecta.cl</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
+          </a>
         </article>
 
         <article class="tcard">
           <div class="tcard__logo"><img src="assets/img/colaboracion%203.png" alt="1 Día Divertido, eventos infantiles" loading="lazy" /></div>
           <span class="tcard__name">1 Día Divertido</span>
+          <a class="tcard__btn" href="https://1diadivertido.cl" target="_blank" rel="noopener" aria-label="Visitar 1diadivertido.cl">
+            <span class="tcard__dom">1diadivertido.cl</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
+          </a>
         </article>
 
         <article class="tcard">
           <div class="tcard__logo"><img src="assets/img/logo.webp" alt="Setrof Seguridad" loading="lazy" /></div>
           <span class="tcard__name">Setrof Seguridad</span>
+          <span class="tcard__btn tcard__btn--here"><span class="tcard__dom">setrof.cl · estás aquí</span></span>
         </article>
 
       </div>
